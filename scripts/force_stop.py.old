@@ -1,0 +1,15 @@
+import tinytuya
+
+# Connect to Device
+d = tinytuya.OutletDevice(
+    dev_id='bf9a6a020c6258f89axole',
+    address='192.168.2.102',      # Or set to 'Auto' to auto-discover IP address
+    local_key='W5&I~}hwc2ua@t{U', 
+    version=3.3)
+
+# Get Status
+data = d.status() 
+print('set_status() result %r' % data)
+
+# Turn Off
+d.turn_off()

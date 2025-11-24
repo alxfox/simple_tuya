@@ -1,0 +1,16 @@
+services:
+  simple-tuya:
+    build: .
+    image: simple-tuya:latest
+    container_name: simple-tuya
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./server.py:/app/server.py
+      - ./scripts/:/app/scripts
+    working_dir: /app
+    command: >
+      sh -c "python3 server.py"
+    ports:
+      - "5455:5000"   # exposed for Homepage
