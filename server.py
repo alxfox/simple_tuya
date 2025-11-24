@@ -2,8 +2,11 @@ import os
 import subprocess
 import sys
 from flask import Flask, abort, request
+from flask_cors import CORS
 
 app = Flask(__name__)
+CORS(app, resources={r"/*": {"origins": "http://192.168.2.9"}})
+
 SECRET = os.getenv("SECRET_TOKEN")
 
 @app.route("/<device>/on", methods=["POST"])
