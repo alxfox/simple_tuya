@@ -37,7 +37,7 @@ Default port: 5455
 Example POST request:
 
 ```
-curl -X POST http://<server_ip>:5455/printer_start/<token>
+curl -X POST http://<server_ip>:5455/printer/on -H "X-Auth-Token:<token>"
 ```
 
 ## Adding New Devices
